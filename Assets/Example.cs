@@ -1,29 +1,62 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Example : MonoBehaviour
+public class Ejemplo : MonoBehaviour
 {
-    //InputAction es el objeto que alamacena los mapas de acciones de mi proyecto
-    InputAction moveAction;
-    public float velocidad = 5f;
-   
-    void Start()
-    {
+    [SerializeField] InputActionReference moveAction;
+    [SerializeField] InputActionReference jumpAction;
+    [SerializeField] float speed = 5f;
+    [SerializeField] float jumpForce = 22f;
+    Rigidbody rb;
+    Vector3 movementDirection;
+    private bool isJumping;
 
-        moveAction = InputSystem.actions.FindAction("Movement"); //No puedo usar el Getcomponent con el inputaction. ya que
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void OnEnable()
+    {
+        moveAction.action.Enable();
+        jumpAction.action.Enable();
     }
 
-    private void OnEnable()
-       
-
+    private void OnDisable()
+    {
+        moveAction.action.Disable();
+        jumpAction.action.Disable();
+    }
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     // Update is called once per frame
     void Update()
     {
+        Vector2 direction = moveAction.action.ReadValue<Vector2>();//cojo el input
 
+        Vector3 movementDirection = new Vector3(direction.x, 0, direction.y);//lo transformo a coordenadas 3d
 
-        Vector2 moveValue = moveAction.ReadValue<Vector2>();
+        if (jumpAction.action.WasPressedThisFrame())
+        {
+            isJumping = true;
+        }
 
-       
+        transform.position += movementDirection * speed * Time.deltaTime;
+    }
+
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = movementDirection * speed;
+
+        if (isJumping)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isJumping = false;
+        }
     }
 }
+
+
+ 
+ 
+ 
+ 
