@@ -4,11 +4,14 @@ using UnityEngine.InputSystem;
 
 public class MovementFPS : MonoBehaviour
 {
+    [Header("Input Actions")]
     [SerializeField] Transform cameraOrientation;
     [SerializeField] float cameraIncline;
     [SerializeField] private InputActionReference move, run, look, jump;
+    [Header("MovementFPS")]
     [SerializeField] private Transform camera;
     [SerializeField] private LayerMask groundLayer;
+    [Header("Movement")]
     [SerializeField] private float walkSpeed;
     [SerializeField] private float runSpeed;
     [SerializeField] private float jumpForce;

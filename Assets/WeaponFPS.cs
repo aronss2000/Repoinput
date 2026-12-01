@@ -1,39 +1,40 @@
 using UnityEngine;
 using System.Collections;
-using Unity.Engine.InputSystem;
-using System;
-
+using UnityEngine.InputSystem;
 public class WeaponFPS : MonoBehaviour
-{ 
+{
     private enum WeaponFiringMode { RaycastWeapon, ProjectileWeapon }
-    
 
     [SerializeField] InputActionReference shoot;
     [SerializeField] InputActionReference reload;
     [SerializeField] InputActionReference switchWeapon1;
-    [SerializeField] InputActionReference switchWeapon2
-     
-    [SerializeField] WeaponFiringMode weaponFiringMode = WeaponFiringMode.RaycastWeapon;
+    [SerializeField] InputActionReference switchWeapon2;
+
     [SerializeField] LayerMask impactLayer;
+    [SerializeField] float weaponRange;
+    [SerializeField] int maganizeSize;
+    [SerializeField] int ammoInInventory;
+    [SerializeField] float reLoadTime;
 
-    [Header("Ammo")]
-    [SerializeField,Range(25f,100f)] float WeaponRange;
-    [SerializeField,Range(1f,60f)] int magazineSize;
-    [SerializeField, Range(1f,6f)] int ammoInInventory;
-    [SerializeField] float reloadTime;
-
-    int currenrAmmo;
+    int currentAmmo;
     bool isReloading;
-
+    
     private void Awake()
     {
-        currentAmmo = magazineSize;
+        currentAmmo = maganizeSize;
         ShowWeaponFiringMode();
     }
 
     private void ShowWeaponFiringMode()
     {
-        Debug.Log($"¨{weaponFiringModeFiringMode | Magazine  }")
+        Debug.Log($ { weaponFiringMode} / magazine { currentAmmo} / { magazineSine}
+
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+
     }
 
     private void OnEnable()
@@ -42,21 +43,14 @@ public class WeaponFPS : MonoBehaviour
         reload.action.Enable();
         switchWeapon1.action.Enable();
         switchWeapon2.action.Enable();
-
     }
 
     private void OnDisable()
     {
-        
-    }
-
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
+        shoot.action.Disable();
+        reload.action.Disable();
+        switchWeapon1.action.Disable();
+        switchWeapon2.action.Disable();
     }
 }
+
