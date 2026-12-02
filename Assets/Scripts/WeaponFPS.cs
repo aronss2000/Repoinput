@@ -3,19 +3,25 @@ using System.Collections;
 using UnityEngine.InputSystem;
 public class WeaponFPS : MonoBehaviour
 {
+    [SerializeField] Transform cameraOrientation;
     private enum WeaponFiringMode { RaycastWeapon, ProjectileWeapon }
-
+    [Header("InputActions")]
     [SerializeField] InputActionReference shoot;
     [SerializeField] InputActionReference reload;
     [SerializeField] InputActionReference switchWeapon1;
     [SerializeField] InputActionReference switchWeapon2;
 
+    [Header("Firing Mode")]
+
+
+    [Header("Ammo")]
     [SerializeField] LayerMask impactLayer;
     [SerializeField] float weaponRange;
     [SerializeField] int maganizeSize;
     [SerializeField] int ammoInInventory;
     [SerializeField] float reLoadTime;
 
+    
     int currentAmmo;
     bool isReloading;
     
@@ -27,7 +33,7 @@ public class WeaponFPS : MonoBehaviour
 
     private void ShowWeaponFiringMode()
     {
-        Debug.Log($ { weaponFiringMode} / magazine { currentAmmo} / { magazineSine}
+        Debug.Log($"{weaponFiringMode} / magazin {currentAmmo}/{magazineSize}" + $" in inventory {ammoInInventory}");
 
     }
 
@@ -52,5 +58,32 @@ public class WeaponFPS : MonoBehaviour
         switchWeapon1.action.Disable();
         switchWeapon2.action.Disable();
     }
+
+    private void Shoot()
+    { 
+        if (currentAmmo == 0)
+        {
+            Debug.Log("El Cargador esta vacío");
+            return;
+        }
+        currentAmmo--;
+
+        if (weaponFiringMode == WeaponFiringMode.RaycastWeapon)
+        {
+            ShootRaycast();
+        }
+        else 
+        {
+            Instantiate/prefabProjectile, cameraOrientation.position, cameraOrientation.rotation);
+        }
+    }
+
+    private void shootRaycast()
+    {
+
+    }
+
+
+
 }
 
