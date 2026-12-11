@@ -75,16 +75,6 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                },
-                {
-                    "name": "SwitchWeapon2",
-                    "type": "Button",
-                    "id": "cd57c9a8-5eb7-461c-82e0-fab77ee684a3",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
                 }
             ],
             "bindings": [
@@ -256,7 +246,7 @@
                 {
                     "name": "down",
                     "id": "0294e578-8cdd-4404-9c1b-7b738b21a273",
-                    "path": "",
+                    "path": "<Mouse>/delta/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -267,7 +257,7 @@
                 {
                     "name": "left",
                     "id": "92ebe159-1f1f-4577-9615-9b60d8106124",
-                    "path": "",
+                    "path": "<Mouse>/delta/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -278,7 +268,7 @@
                 {
                     "name": "right",
                     "id": "7b27df46-27b7-40ce-b393-dbbd0634fc49",
-                    "path": "",
+                    "path": "<Mouse>/delta/right",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -316,17 +306,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "SwitchWeapon1",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "a6150228-1823-4a49-b9f4-f3770077e976",
-                    "path": "<Keyboard>/2",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "SwitchWeapon2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

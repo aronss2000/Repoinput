@@ -1,23 +1,18 @@
 using UnityEngine;
-public class ProjectileFPS : MonoBehaviour
 
+public class ProjectileFPS : MonoBehaviour
 {
-    Rigidbody rb;
+    [SerializeField] private float projectileVelocity = 25f;
+    [SerializeField] private float projectileLifeTime = 4f;
+
+    private Rigidbody rb;
     private bool hasImpacted;
-    float projectileVelocity = 10f;
-    float projectileLifeTime = 4f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    private void Start()
     {
         rb = GetComponent<Rigidbody>();
         rb.linearVelocity = transform.forward * projectileVelocity;
         Destroy(gameObject, projectileLifeTime);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -26,12 +21,12 @@ public class ProjectileFPS : MonoBehaviour
 
         hasImpacted = true;
 
-        Collider col = collision.collider;
-
-        if (col.TryGetComponent(out TargetFPS currentTarget))
+        TargetFPS currentTarget = collision.collider.GetComponentInParent<TargetFPS>();
+        if (currentTarget != null)
         {
             currentTarget.RegisterHit();
         }
+
         Destroy(gameObject);
     }
 }
